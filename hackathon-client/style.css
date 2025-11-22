@@ -1,0 +1,131 @@
+/* 기본 스타일 */
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+#map { width: 100vw; height: 100vh; }
+
+/* 검색 UI */
+#search-controls {
+    position: absolute;
+    top: 20px; right: 20px; z-index: 1000;
+    display: flex; flex-direction: column; align-items: flex-end;
+}
+.control-btn {
+    width: 50px; height: 50px; border-radius: 50%;
+    background-color: white; box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+    border: none; font-size: 22px; cursor: pointer; margin-bottom: 10px;
+}
+#search-input-container {
+    display: flex; gap: 5px; margin-bottom: 10px;
+    background: white; padding: 10px; border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 320px;
+}
+.input-wrapper { position: relative; flex-grow: 1; display: flex; }
+#tag-search-input {
+    width: 100%; padding: 8px 30px 8px 8px;
+    border: 1px solid #ddd; border-radius: 5px;
+}
+.clear-btn {
+    position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; font-size: 18px; color: #999; cursor: pointer;
+}
+#btn-direct-search {
+    padding: 0 15px; background-color: #6a4c93; color: white;
+    border: none; border-radius: 5px; cursor: pointer; font-weight: bold; white-space: nowrap;
+}
+
+/* 태그 목록 */
+#tag-container {
+    background: white; padding: 10px; border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 320px;
+    display: flex; overflow-x: auto; gap: 8px;
+}
+.tag-btn {
+    padding: 6px 12px; flex-shrink: 0;
+    border: 1px solid #eee; border-radius: 20px; background-color: #f9f9f9;
+    cursor: pointer; font-size: 13px; color: #333;
+}
+.tag-btn:hover { background-color: #e0e0e0; }
+.tag-btn.active { background-color: #007bff; color: white; border-color: #007bff; }
+
+/* 최근 검색 */
+#recent-search-container {
+    background: white; padding: 10px; border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 320px; margin-top: 10px;
+}
+
+/* 하단 핀 정보 */
+#pin-info-box {
+    position: absolute; z-index: 1000; bottom: 30px; left: 50%;
+    transform: translateX(-50%); background: white; padding: 20px;
+    border-radius: 20px; box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    width: 90%; max-width: 400px; display: flex; flex-direction: column;
+}
+#info-header {
+    display: flex; justify-content: space-between; margin-bottom: 15px;
+    padding-bottom: 10px; border-bottom: 1px solid #eee;
+}
+#pin-coords { margin: 0; font-size: 16px; font-weight: bold; }
+#pin-user-info { margin-top: 5px; font-size: 14px; color: #666; }
+.close-btn { background: none; border: none; font-size: 24px; color: #aaa; cursor: pointer; }
+#info-actions { display: flex; gap: 10px; justify-content: space-between; }
+#info-actions button { flex: 1; padding: 10px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; }
+.primary-btn { background-color: #007bff; color: white; }
+.secondary-btn { background-color: #f1f3f5; color: #333; }
+
+/* 모달 */
+.modal-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); z-index: 2000;
+    display: flex; justify-content: center; align-items: center;
+}
+.modal-content {
+    background: white; padding: 25px; border-radius: 15px;
+    width: 90%; max-width: 350px; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+.modal-content label { display: block; margin-top: 10px; font-weight: bold; }
+.modal-content input, .modal-content textarea {
+    width: 100%; padding: 8px; margin-top: 5px;
+    border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box;
+}
+.modal-content textarea { height: 60px; resize: none; }
+.modal-actions { margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px; }
+.confirm-btn { background-color: #007bff; color: white; }
+.cancel-btn { background-color: #eee; color: #333; }
+
+.map-pending { cursor: crosshair !important; }
+.hidden { display: none !important; }
+/* ... (기본 스타일 유지) ... */
+
+/* 태그 목록 컨테이너 (가로 스크롤 + 드래그 기능 추가) */
+#tag-container {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    width: 320px; 
+    
+    display: flex;
+    flex-wrap: nowrap; 
+    overflow-x: auto; 
+    overflow-y: hidden;
+    gap: 8px;
+    
+    /* 🌟 추가: 마우스 드래그를 위한 스타일 🌟 */
+    cursor: grab; /* 손바닥 모양 */
+    user-select: none; /* 드래그 시 텍스트 선택 방지 */
+}
+
+/* 드래그 중일 때 스타일 (JS에서 클래스 추가) */
+#tag-container.active {
+    cursor: grabbing; /* 움켜쥔 손 모양 */
+}
+
+/* 스크롤바 숨기기 */
+#tag-container::-webkit-scrollbar { display: none; }
+#tag-container { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* ... (나머지 스타일 유지) ... */
